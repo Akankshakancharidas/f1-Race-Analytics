@@ -1,80 +1,189 @@
 ![tests](https://github.com/Akankshakancharidas/f1-Race-Analytics/actions/workflows/tests.yml/badge.svg)
-# F1 Race Analytics: validated data pipeline + dashboard
+# 🏎️ F1 Race Analytics — Motorsport Data Intelligence Dashboard
 
-An end-to-end, historical analysis project on 2026 Formula 1 race data:
+**An interactive Formula 1 race analytics application for analysing driver performance, lap-time consistency, tyre strategies, tyre degradation and season pace using historical race data.**
 
-- **Ingestion** (`ingest.py`): resumable multi-race download through FastF1, with rate-limit handling
-- **Validation** (`validate.py`): schema, key, range, sequence and reconciliation checks on every race
-- **Integrity** (`integrity.py`): SHA-256 manifest, raw files made read-only, verified before use
-- **Analysis** (`analysis.py`): clean laps, tyre stints, fuel-corrected tyre degradation, team pace
-- **Dashboard** (`app.py`, Streamlit + Plotly): lap time comparison for two drivers, tyre stints,
-  tyre degradation, season pace heatmap, data-quality tab
-- **Tests** (`tests/`, pytest, GitHub Actions): 20 tests, including tamper detection
+[Live Dashboard](https://f1-race-analytics-k8msbsgz2bhfr9snxsbijc.streamlit.app/) · [GitHub Repository](https://github.com/Akankshakancharidas/f1-Race-Analytics)
 
-Historical analysis only. No prediction or simulation.
+## Project Overview
 
-## Setup (Windows, PowerShell)
+F1 Race Analytics is a Python-based motorsport analytics application designed to transform raw Formula 1 race data into meaningful performance insights.
 
+The application processes historical race datasets, performs data-quality validation, verifies file integrity using SHA-256 checksums and presents interactive driver comparisons through a Streamlit dashboard.
+
+The objective is to explore how data engineering and analytical techniques can support a deeper understanding of race performance.
+
+## Key Features
+
+### 1. Driver Performance Comparison
+
+- Compare two drivers within a selected Grand Prix.
+- Analyse best and median clean lap times.
+- Evaluate lap-by-lap performance consistency.
+- Visualise pit-stop events alongside lap-time trends.
+
+### 2. Tyre Strategy Analysis
+
+- Explore tyre compound usage across stints.
+- Compare stint lengths and tyre strategies.
+- Analyse tyre performance trends.
+
+### 3. Tyre Degradation Analysis
+
+- Examine lap-time changes across tyre stints.
+- Explore degradation trends using adjustable analytical assumptions.
+
+### 4. Season Pace Analysis
+
+- Compare driver performance across multiple race weekends.
+- Explore season-wide pace patterns.
+
+### 5. Data Quality and Integrity
+
+- Automated validation of race datasets.
+- Identification of drivers without recorded laps.
+- Detection of missing or inconsistent data.
+- SHA-256 checksum verification to identify unexpected file changes.
+- Automated regression tests using pytest.
+
+## Technology Stack
+
+| Category               | Technologies              |
+| ---------------------- | ------------------------- |
+| Programming            | Python                    |
+| Data processing        | Pandas, NumPy             |
+| Data visualisation     | Plotly                    |
+| Dashboard              | Streamlit                 |
+| Data source            | FastF1                    |
+| Integrity verification | SHA-256                   |
+| Testing                | Pytest                    |
+| Version control        | Git, GitHub               |
+| Deployment             | Streamlit Community Cloud |
+
+## Data Coverage
+
+The current dataset contains nine 2026 Grand Prix race weekends:
+
+1. Australian Grand Prix
+2. Chinese Grand Prix
+3. Japanese Grand Prix
+4. Miami Grand Prix
+5. Canadian Grand Prix
+6. Monaco Grand Prix
+7. Spanish Grand Prix (Barcelona)
+8. Austrian Grand Prix
+9. British Grand Prix
+
+The data is collected and stored locally as CSV files for reproducible analysis.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[FastF1 Data Source] --> B[Data Ingestion]
+    B --> C[Raw CSV Storage]
+    C --> D[Data Validation]
+    C --> E[SHA-256 Integrity Verification]
+    D --> F[Validated Race Data]
+    E --> F
+    F --> G[Pandas Data Processing]
+    G --> H[Analytical Models]
+    H --> I[Streamlit Dashboard]
+    I --> J[Interactive Driver Comparisons]
+    I --> K[Tyre and Season Analysis]
 ```
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
 
-python -m fastf1 auth f1tv --authenticate     # one-time sign-in with your F1 TV account
-python ingest.py                              # downloads completed 2026 races (resumable)
-python ingest.py --verify                     # check files against the SHA-256 manifest
-python -m pytest -q                           # run tests
+## Data Integrity and Testing
+
+Data reliability is an important part of this project.
+
+The application implements SHA-256 checksums to verify that stored datasets match their recorded integrity hashes.
+
+To ensure cross-platform consistency, line endings are normalised before hashing, allowing verification across Windows and Linux environments.
+
+**Current verification results:**
+
+- 9 race datasets verified.
+- 18 raw CSV files passed integrity verification.
+- No checksum mismatches across the nine races.
+- Automated test suite implemented using pytest.
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Akankshakancharidas/f1-Race-Analytics.git
+cd f1-Race-Analytics
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
 streamlit run app.py
 ```
 
-**Credentials.** FastF1 needs an F1 TV Access (or higher) account since F1 added authentication
-in October 2026. FastF1 stores only a login token (about 4 days), never your password.
-You can also provide `F1_USERNAME` / `F1_PASSWORD` as environment variables. Never put credentials
-in code or commit them (`.env` is git-ignored).
+Run automated tests:
 
-**Rate limit.** FastF1 allows 500 requests per hour. `ingest.py` stops cleanly if it is hit; just
-run it again later. Use `--max-new 6` to download in smaller batches.
-
-**Run ingestion on your own PC**, not a cloud server (F1 blocks cloud IPs). The deployed app
-only reads the committed CSVs.
-
-## Method and assumptions
-
-- **Clean lap**: valid time, not lap 1, not a pit-in or pit-out lap, track status "clear" only
-  (no yellow, SC, VSC, red), within 107% of the driver's best such lap (adjustable).
-- **Fuel correction**: adds 0.03 s per lap of race distance so all laps share one fuel load.
-  A rough assumption, not measured (adjustable).
-- **Degradation**: straight-line fit of corrected lap time vs tyre age per stint, stints with
-  at least 5 clean laps only. Linear wear is a simplification.
-- **Gap**: difference in session time at the end of each lap; includes pit stops.
-- **Season pace**: per race, each team's median corrected clean lap, as % slower than the fastest team.
-  Strategy, tyres, traffic and safety cars still leak in.
-- **Not modelled**: track temperature, track evolution, engine modes, tyre management, DRS, traffic.
-
-## Data validation rules (`validate.py`)
-
-ERROR: missing columns, duplicate (driver, lap) rows, lap number below 1, non-positive lap time,
-session time going backwards, stint number decreasing, laps for drivers missing from the drivers table.
-WARNING: lap time outside 50-250 s, missing lap times, gaps in lap numbers, lap time disagreeing with
-the session-time step by more than 0.5 s, tyre age not rising by 1 per lap, pit-in without a following
-pit-out, unknown or missing compound.
-
-## Integrity: what it does and does not protect
-
-Each raw file's SHA-256 is recorded in `data/manifest.json` at download time, files are set read-only,
-and the app re-checks the hashes for the selected race. This catches accidental corruption and silent
-edits to the data. It does **not** stop someone who edits both a file and the manifest, so commit the
-manifest to Git and review its diffs.
-
-## Project layout
-
-```
-ingest.py  validate.py  integrity.py  analysis.py  app.py
-tests/  .github/workflows/tests.yml
-data/raw (read-only CSVs + catalog.csv)  data/reports  data/manifest.json  data/cache (not committed)
+```bash
+python -m pytest -q
 ```
 
-## Deploying
+Verify dataset integrity:
 
-Commit `data/raw`, `data/reports` and `data/manifest.json` (small) and deploy `app.py` on
-Streamlit Community Cloud. Do not commit `.venv/`, `.env` or `data/cache/`.
+```bash
+python ingest.py --verify
+```
+
+## Dashboard Preview
+
+### Driver Performance and Lap-Time Comparison
+
+<img width="1378" height="402" alt="image" src="https://github.com/user-attachments/assets/02579ad0-7fd3-47a2-9beb-c31e9ce73680" />
+<img width="1427" height="567" alt="image" src="https://github.com/user-attachments/assets/b7a3134d-1278-4bba-9577-4e0b7c95f032" />
+
+
+### Tyre Strategy and Stint Analysis
+<img width="1467" height="841" alt="image" src="https://github.com/user-attachments/assets/44da8f40-3406-4d4d-9925-3dcb61f53373" />
+
+
+
+### Season Pace Analysis
+<img width="1522" height="687" alt="image" src="https://github.com/user-attachments/assets/db17e829-d13c-4a6a-a230-13ad0ca88327" />
+
+
+
+## Future Improvements
+
+- Advanced driver-style modelling across different circuits.
+- Machine learning-based tyre degradation estimation.
+- Cross-circuit driver performance generalisation.
+- Corner-level telemetry analysis.
+
+## Author
+
+**Akanksha Kancharidas**
+
+Computer Science Engineering | Motorsport Analytics | Data Engineering
+
+[GitHub](https://github.com/Akankshakancharidas) · [LinkedIn](https://www.linkedin.com/in/akanksha-kancharidas-59825a237/)
+
+*Built to explore the intersection of motorsport, data engineering and analytical intelligence.*
