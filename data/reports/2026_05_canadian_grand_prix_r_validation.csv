@@ -1,0 +1,3 @@
+rule,severity,driver,detail,count
+driver_without_laps,WARNING,,in results but no laps (did not start?): ['LIN'],1
+lap_time_missing,WARNING,,"laps without a time (normal for a few laps, e.g. lap 1 or red flags)",5

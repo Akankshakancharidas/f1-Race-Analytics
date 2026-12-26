@@ -2,3 +2,9 @@ stem,year,round,event,date,laps,drivers,errors,warnings
 2026_01_australian_grand_prix_r,2026,1,Australian Grand Prix,2026-03-08,1006,20,0,1
 2026_02_chinese_grand_prix_r,2026,2,Chinese Grand Prix,2026-03-15,920,18,0,1
 2026_03_japanese_grand_prix_r,2026,3,Japanese Grand Prix,2026-03-29,1107,22,0,1
+2026_04_miami_grand_prix_r,2026,4,Miami Grand Prix,2026-05-03,1040,22,0,1
+2026_05_canadian_grand_prix_r,2026,5,Canadian Grand Prix,2026-05-24,1211,21,0,2
+2026_06_monaco_grand_prix_r,2026,6,Monaco Grand Prix,2026-06-07,1452,22,0,1
+2026_07_barcelona_grand_prix_r,2026,7,Barcelona Grand Prix,2026-06-14,1236,22,0,1
+2026_08_austrian_grand_prix_r,2026,8,Austrian Grand Prix,2026-06-28,1339,22,0,1
+2026_09_british_grand_prix_r,2026,9,British Grand Prix,2026-07-05,1113,22,0,1

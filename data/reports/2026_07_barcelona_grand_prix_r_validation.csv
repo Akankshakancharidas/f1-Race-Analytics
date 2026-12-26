@@ -1,0 +1,2 @@
+rule,severity,driver,detail,count
+lap_time_missing,WARNING,,"laps without a time (normal for a few laps, e.g. lap 1 or red flags)",3
