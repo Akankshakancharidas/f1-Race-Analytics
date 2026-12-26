@@ -1,0 +1,3 @@
+rule,severity,driver,detail,count
+lap_time_missing,WARNING,,"laps without a time (normal for a few laps, e.g. lap 1 or red flags)",30
+lap_time_vs_session_time,WARNING,LIN,lap_time differs from session-time step by > 0.5s,1

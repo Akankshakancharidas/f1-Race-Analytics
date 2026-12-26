@@ -1,0 +1,4 @@
+rule,severity,driver,detail,count
+driver_without_laps,WARNING,,in results but no laps (did not start?): ['ALB'],1
+lap_time_range,WARNING,,lap_time outside 50-250s,1
+lap_time_missing,WARNING,,"laps without a time (normal for a few laps, e.g. lap 1 or red flags)",2
