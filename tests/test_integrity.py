@@ -23,3 +23,13 @@ def test_untracked_file_is_reported(tmp_path):
     f.write_text("1")
     res = integrity.verify_manifest(tmp_path / "manifest.json", tmp_path, only=[f])
     assert res[0]["status"] == "UNTRACKED"
+
+
+def test_hash_ignores_line_endings(tmp_path):
+    a = tmp_path / "a.csv"
+    b = tmp_path / "b.csv"
+
+    a.write_bytes(b"x,y\r\n1,2\r\n")
+    b.write_bytes(b"x,y\n1,2\n")
+
+    assert integrity.sha256_file(a) == integrity.sha256_file(b)
