@@ -1,3 +1,4 @@
+![tests](https://github.com/Akankshakancharidas/f1-Race-Analytics/actions/workflows/tests.yml/badge.svg)
 # F1 Race Analytics: validated data pipeline + dashboard
 
 An end-to-end, historical analysis project on 2026 Formula 1 race data:
