@@ -54,6 +54,13 @@ def validate_race(laps: pd.DataFrame, drivers: pd.DataFrame) -> pd.DataFrame:
     if unknown:
         issues.append(_row("unknown_driver", "ERROR", f"in laps but not in drivers table: {unknown}",
                            count=len(unknown)))
+    unknown = sorted(set(laps["driver"]) - set(drivers["driver"]))
+    no_laps = sorted(set(drivers["driver"]) - set(laps["driver"]))
+    if no_laps:
+        issues.append(_row("driver_without_laps", "WARNING",
+                       f"in results but no laps (did not start?): {no_laps}", count=len(no_laps)))
+
+    laps = laps.sort_values(["driver", "lap_number"])
 
     laps = laps.sort_values(["driver", "lap_number"])
 

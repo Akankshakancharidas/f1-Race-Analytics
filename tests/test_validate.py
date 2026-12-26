@@ -50,3 +50,7 @@ def test_lap_time_that_disagrees_with_session_time_warns(laps, drivers):
 def test_unknown_compound_warns(laps, drivers):
     laps.loc[7, "compound"] = "PURPLE"
     assert "unknown_compound" in rules(validate.validate_race(laps, drivers))
+    
+def test_driver_without_laps_warns(laps, drivers):
+    extra = pd.concat([drivers, pd.DataFrame({"driver": ["PIA"], "name": ["Oscar Piastri"], "team": ["McLaren"]})])
+    assert "driver_without_laps" in rules(validate.validate_race(laps, extra))

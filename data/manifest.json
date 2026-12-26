@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "files": {
+    "data/raw/2026_01_australian_grand_prix_r_drivers.csv": {
+      "sha256": "069c468db27f192eeb4421498aa544de30c3f9a8df634ddb5db7246b56dbe127",
+      "bytes": 670,
+      "recorded_utc": "2026-12-26T06:47:48+00:00"
+    },
+    "data/raw/2026_01_australian_grand_prix_r_laps.csv": {
+      "sha256": "ff3870a9ededad016c5feee7760c3e205c3a90036b550f54455a11989a8cbec3",
+      "bytes": 61894,
+      "recorded_utc": "2026-12-26T06:47:48+00:00"
+    },
+    "data/raw/2026_02_chinese_grand_prix_r_drivers.csv": {
+      "sha256": "40b5f1d50daf73d2dc1fd8a4afeafed0061fcf273542c7528d895e9318f9f2f9",
+      "bytes": 670,
+      "recorded_utc": "2026-12-26T06:47:59+00:00"
+    },
+    "data/raw/2026_02_chinese_grand_prix_r_laps.csv": {
+      "sha256": "1df199e0f1f26706e581353fee0e4d841efe6615e2665207dd5a80a2d01e433c",
+      "bytes": 56636,
+      "recorded_utc": "2026-12-26T06:47:59+00:00"
+    },
+    "data/raw/2026_03_japanese_grand_prix_r_drivers.csv": {
+      "sha256": "8cd064659eaf79da0e166d88e47145f0d074a70384624d0f9f380648f85bf4ec",
+      "bytes": 670,
+      "recorded_utc": "2026-12-26T06:48:12+00:00"
+    },
+    "data/raw/2026_03_japanese_grand_prix_r_laps.csv": {
+      "sha256": "3a187ad46f0824b0d3d7a5ee4c3939f154e00386f0e14801bf7e3733b2bbb3db",
+      "bytes": 68585,
+      "recorded_utc": "2026-12-26T06:48:12+00:00"
+    }
+  }
+}
