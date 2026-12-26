@@ -62,17 +62,7 @@ The objective is to explore how data engineering and analytical techniques can s
 
 ## Data Coverage
 
-The current dataset contains nine 2026 Grand Prix race weekends:
-
-1. Australian Grand Prix
-2. Chinese Grand Prix
-3. Japanese Grand Prix
-4. Miami Grand Prix
-5. Canadian Grand Prix
-6. Monaco Grand Prix
-7. Spanish Grand Prix (Barcelona)
-8. Austrian Grand Prix
-9. British Grand Prix
+The current dataset contains all 23 2026 Grand Prix race weekends:
 
 The data is collected and stored locally as CSV files for reproducible analysis.
 
