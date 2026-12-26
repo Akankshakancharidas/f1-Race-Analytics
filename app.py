@@ -70,15 +70,25 @@ laps_raw, drivers = load_data(stem)
 names = dict(zip(drivers["driver"], drivers["name"]))
 teams = dict(zip(drivers["driver"], drivers["team"]))
 driver_codes = sorted(laps_raw["driver"].unique())
+dns = sorted(set(drivers["driver"]) - set(driver_codes))
+if dns:
+    st.sidebar.caption("No laps recorded (likely did not start): " + ", ".join(dns))
 
 
 def label(code: str) -> str:
     return f"{code} - {names.get(code, code)}"
 
+def pick(preferred, avoid=None):
+    """First preferred driver who has laps in this race, else the first driver available."""
+    for c in preferred:
+        if c in driver_codes and c != avoid:
+            return c
+    return next(c for c in driver_codes if c != avoid)
+
 
 # ------------------------------------------------------------- sidebar ---
-default_a = "VER" if "VER" in driver_codes else driver_codes[0]
-default_b = "LEC" if "LEC" in driver_codes else driver_codes[1]
+default_a = "NOR" if "NOR" in driver_codes else driver_codes[0]
+default_b = "PIA" if "PIA" in driver_codes else driver_codes[1]
 driver_a = st.sidebar.selectbox(
     "Driver A", driver_codes, index=driver_codes.index(default_a), format_func=label
 )
