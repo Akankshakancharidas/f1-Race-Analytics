@@ -83,14 +83,12 @@ flowchart TD
     A[FastF1 Data Source] --> B[Data Ingestion]
     B --> C[Raw CSV Storage]
     C --> D[Data Validation]
-    C --> E[SHA-256 Integrity Verification]
-    D --> F[Validated Race Data]
+    C --> E[SHA-256 Integrity Check]
+    D --> F[Validated Data]
     E --> F
-    F --> G[Pandas Data Processing]
+    F --> G[Pandas Processing]
     G --> H[Analytical Models]
     H --> I[Streamlit Dashboard]
-    I --> J[Interactive Driver Comparisons]
-    I --> K[Tyre and Season Analysis]
 ```
 
 ## Data Integrity and Testing
